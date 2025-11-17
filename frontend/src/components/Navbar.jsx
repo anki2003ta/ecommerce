@@ -6,6 +6,7 @@ import { useCartStore } from "../stores/useCartStore";
 const Navbar = () => {
 	const { user, logout } = useUserStore();
 	const isAdmin = user?.role === "admin";
+	const isCustomer = user?.role === "customer";
 	const { cart } = useCartStore();
 
 	return (
@@ -17,14 +18,16 @@ const Navbar = () => {
 					</Link>
 
 					<nav className='flex flex-wrap items-center gap-4'>
-						<Link
-							to={"/"}
-							className='text-gray-300 hover:text-emerald-400 transition duration-300
-					 ease-in-out'
-						>
-							Home
-						</Link>
-						{user && (
+						{isCustomer && (
+							<Link
+								to={"/"}
+								className='text-gray-300 hover:text-emerald-400 transition duration-300
+					 	ease-in-out'
+							>
+								Home
+							</Link>
+						)}
+						{isCustomer && (
 							<Link
 								to={"/cart"}
 								className='relative group text-gray-300 hover:text-emerald-400 transition duration-300 
